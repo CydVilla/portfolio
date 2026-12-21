@@ -148,7 +148,9 @@ const BlogPost = () => {
             {article.subtitle}
           </Text>
           <Text fontSize="sm" color="gray.500" mb={10}>
-            {formatDate(article.date)} &middot; {article.readTime} &middot; Cyd Villavicencio
+            {formatDate(article.date)}
+            {article.updated && ` (updated ${formatDate(article.updated)})`} &middot;{' '}
+            {article.readTime} &middot; Cyd Villavicencio
           </Text>
           {article.content.map((block, i) => (
             <ArticleBlockView key={i} block={block} />

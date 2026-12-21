@@ -1,7 +1,16 @@
-import { Box, Heading, Image, Link, Stack, Tag, Text, Wrap } from '@chakra-ui/react';
+import { Box, Button, Heading, Image, Link, Stack, Tag, Text, Wrap } from '@chakra-ui/react';
+import { FaApple } from 'react-icons/fa';
 import { type Project } from '../data/projects';
 
-const ProjectCard = ({ title, description, image, tags, githubUrl, liveUrl }: Project) => (
+const ProjectCard = ({
+  title,
+  description,
+  image,
+  tags,
+  githubUrl,
+  liveUrl,
+  appStoreUrl,
+}: Project) => (
   <Box
     bg="white"
     borderRadius="lg"
@@ -31,7 +40,21 @@ const ProjectCard = ({ title, description, image, tags, githubUrl, liveUrl }: Pr
           </Tag>
         ))}
       </Wrap>
-      <Stack direction="row" spacing={4}>
+      <Stack direction="row" spacing={4} align="center">
+        {appStoreUrl && (
+          <Button
+            as="a"
+            href={appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            leftIcon={<FaApple />}
+            size="sm"
+            colorScheme="brand"
+            aria-label={`${title} on the App Store`}
+          >
+            App Store
+          </Button>
+        )}
         {liveUrl && (
           <Link href={liveUrl} isExternal color="brand.700" aria-label={`Visit ${title}`}>
             Visit

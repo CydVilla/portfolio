@@ -5,6 +5,7 @@ export interface Project {
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
+  appStoreUrl?: string;
 }
 
 // The first three are featured on the home page.
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     image: '/assets/projects/cooketario.jpg',
     tags: ['SwiftUI', 'iOS', 'Cloudflare Workers', 'TypeScript'],
     liveUrl: 'https://cooketario.app',
+    appStoreUrl: 'https://apps.apple.com/app/id6827695004',
   },
   {
     title: 'StellaFrame',
