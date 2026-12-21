@@ -1,98 +1,31 @@
 # Cyd Villavicencio Portfolio
 
-A modern, blazing-fast developer portfolio built with [Vite](https://vitejs.dev/), [React](https://react.dev/), and [Chakra UI](https://chakra-ui.com/).
+My portfolio site, live at [cydvilla.netlify.app](https://cydvilla.netlify.app/). Built with Vite, React, TypeScript and Chakra UI.
 
----
+## Run it
 
-## 🚀 Features
-
-- ⚡️ Super-fast Vite build and dev experience
-- 🎨 Beautiful, accessible UI with Chakra UI
-- 💡 Animations with Framer Motion
-- 📱 Fully responsive and mobile-friendly
-- 🗂 Organized, scalable code structure
-- 🖼 Easy asset management (just drop images in `public/assets`)
-- 🌐 Ready for deployment on Netlify, Vercel, or any static host
-
----
-
-## 🛠 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
-- [Git](https://git-scm.com/)
-
-### Installation
+You need Node.js 18 or newer.
 
 ```bash
-# Clone your repo
-git clone https://github.com/CydVilla/portfolio.git
-cd portfolio
-
-# Install dependencies
 npm install
-
-# Start the development server
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # outputs to dist/
 ```
 
-Visit [http://localhost:5173](http://localhost:5173) to view your site.
+## Edit it
 
----
+- **Projects:** `src/data/projects.ts`. The first three are featured on the home page. Screenshots go in `public/assets/projects/` at 960x600.
+- **Photos:** run `scripts/add-photos.sh`, which resizes them and strips GPS data, then add an entry in `src/data/photos.ts`.
+- **Articles:** `src/data/articles.ts`.
+- **Reviews widget:** the home page embeds a [StellaFrame](https://stellaframe.com) widget through `src/components/StellaFrameWidget.tsx`. Change its look in the StellaFrame dashboard.
+- **Theme:** `src/styles/theme.ts`.
 
-## 🏗 Project Structure
+Remove metadata from any other photo before adding it. Camera files often carry GPS coordinates.
 
-```
-public/
-  assets/           # Static images and files (use /assets/your-image.jpg in code)
-src/
-  components/       # Reusable React components
-  data/             # Project and other data
-  layouts/          # Layout components (navbar, footer, etc.)
-  pages/            # Main pages (Home, About, Projects, Contact)
-  styles/           # Chakra UI theme and custom styles
-  main.tsx          # App entry point
-  App.tsx           # App root component
-```
+## Deploy
 
----
+Netlify runs `npm run build` and publishes `dist`.
 
-## 🖼 Adding Images
-
-- Place images in `public/assets/`.
-- Reference them as `/assets/your-image.jpg` in your code or data files.
-
----
-
-## 🛫 Deployment
-
-### Netlify
-
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
-- **Node version:** `18` (set in `.nvmrc`)
-
-### Vercel
-
-- Just import your repo and use the default settings.
-
----
-
-## ✏️ Customization
-
-- **Projects:** Edit `src/data/projects.ts`.
-- **Skills/About:** Edit `src/pages/About.tsx`.
-- **Contact:** Edit `src/pages/Contact.tsx` (uses a form, can be connected to Formspree, EmailJS, etc.).
-- **Theme:** Edit `src/styles/theme.ts` for colors, fonts, etc.
-
----
-
-## 📄 License
+## License
 
 MIT
-
----
-
-Want more features or help deploying? Open an issue or PR!

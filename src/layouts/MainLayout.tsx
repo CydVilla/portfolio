@@ -7,7 +7,6 @@ import {
   IconButton,
   Link,
   VStack,
-  useColorModeValue,
   useDisclosure,
 } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
@@ -25,8 +24,6 @@ const navLinks = [
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   const { isOpen, onClose, onToggle } = useDisclosure();
-  const bgColor = useColorModeValue('white', 'gray.800');
-  const borderColor = useColorModeValue('gray.200', 'gray.700');
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column">
@@ -34,9 +31,9 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         as="nav"
         position="fixed"
         w="100%"
-        bg={bgColor}
+        bg="white"
         borderBottom="1px"
-        borderColor={borderColor}
+        borderColor="gray.200"
         zIndex={10}
         top={0}
         left={0}
@@ -99,7 +96,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         {children}
       </Box>
 
-      <Box as="footer" bg={bgColor} borderTop="1px" borderColor={borderColor}>
+      <Box as="footer" bg="white" borderTop="1px" borderColor="gray.200">
         <Container maxW="container.xl" py={8}>
           <Flex justify="space-between" align="center" direction={{ base: 'column', sm: 'row' }} gap={4}>
             <Box>&copy; {new Date().getFullYear()} Cyd Villavicencio</Box>

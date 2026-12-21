@@ -10,20 +10,13 @@ import {
   Tag,
   Text,
   UnorderedList,
-  useColorModeValue,
 } from '@chakra-ui/react';
 import { Fragment } from 'react';
 import { FaArrowLeft } from 'react-icons/fa';
 import { Navigate, Link as RouterLink, useParams } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta';
+import formatDate from '../utils/formatDate';
 import { articles, type ArticleBlock } from '../data/articles';
-
-const formatDate = (date: string) =>
-  new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
 
 // Renders **bold** spans inside article text
 const renderInline = (text: string) =>
@@ -38,9 +31,6 @@ const renderInline = (text: string) =>
   );
 
 const ArticleBlockView = ({ block }: { block: ArticleBlock }) => {
-  const textColor = useColorModeValue('gray.700', 'gray.300');
-  const codeBg = useColorModeValue('gray.100', 'gray.700');
-  const quoteBorder = useColorModeValue('brand.500', 'brand.300');
 
   switch (block.type) {
     case 'heading':
@@ -51,7 +41,7 @@ const ArticleBlockView = ({ block }: { block: ArticleBlock }) => {
       );
     case 'paragraph':
       return (
-        <Text color={textColor} fontSize="lg" lineHeight="tall" mb={5}>
+        <Text color="gray.700" fontSize="lg" lineHeight="tall" mb={5}>
           {renderInline(block.text)}
         </Text>
       );
@@ -59,7 +49,7 @@ const ArticleBlockView = ({ block }: { block: ArticleBlock }) => {
       return (
         <UnorderedList spacing={3} mb={5} pl={4}>
           {block.items.map((item, i) => (
-            <ListItem key={i} color={textColor} fontSize="lg" lineHeight="tall">
+            <ListItem key={i} color="gray.700" fontSize="lg" lineHeight="tall">
               {renderInline(item)}
             </ListItem>
           ))}
@@ -74,7 +64,7 @@ const ArticleBlockView = ({ block }: { block: ArticleBlock }) => {
           p={4}
           mb={5}
           borderRadius="md"
-          bg={codeBg}
+          bg="gray.100"
           fontSize="sm"
         >
           {block.code}
@@ -85,12 +75,12 @@ const ArticleBlockView = ({ block }: { block: ArticleBlock }) => {
         <Box
           as="blockquote"
           borderLeft="4px solid"
-          borderColor={quoteBorder}
+          borderColor="brand.500"
           pl={4}
           mb={5}
           fontStyle="italic"
         >
-          <Text color={textColor} fontSize="lg" lineHeight="tall">
+          <Text color="gray.700" fontSize="lg" lineHeight="tall">
             {renderInline(block.text)}
           </Text>
         </Box>
@@ -125,8 +115,6 @@ const BlogPost = () => {
     article ? `${article.title} | Cyd Villavicencio` : 'Cyd Villavicencio | Blog & Writing',
     article ? clampDescription(article.excerpt) : undefined
   );
-  const metaColor = useColorModeValue('gray.500', 'gray.400');
-  const subtitleColor = useColorModeValue('gray.600', 'gray.300');
 
   if (!article) {
     return <Navigate to="/blog" replace />;
@@ -156,10 +144,10 @@ const BlogPost = () => {
           <Heading as="h1" size="xl" mb={4}>
             {article.title}
           </Heading>
-          <Text fontSize="xl" color={subtitleColor} mb={4}>
+          <Text fontSize="xl" color="gray.600" mb={4}>
             {article.subtitle}
           </Text>
-          <Text fontSize="sm" color={metaColor} mb={10}>
+          <Text fontSize="sm" color="gray.500" mb={10}>
             {formatDate(article.date)} &middot; {article.readTime} &middot; Cyd Villavicencio
           </Text>
           {article.content.map((block, i) => (

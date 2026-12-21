@@ -4,15 +4,10 @@ import { type Photo } from '../data/photos';
 interface PhotoGridProps {
   photos: Photo[];
   onSelect: (index: number) => void;
-  columns?: Record<string, number>;
 }
 
-const PhotoGrid = ({
-  photos,
-  onSelect,
-  columns = { base: 1, sm: 2, lg: 3 },
-}: PhotoGridProps) => (
-  <SimpleGrid columns={columns} spacing={6} w="100%">
+const PhotoGrid = ({ photos, onSelect }: PhotoGridProps) => (
+  <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} spacing={6} w="100%">
     {photos.map((photo, index) => (
       <Box
         key={photo.id}
