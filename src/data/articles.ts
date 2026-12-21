@@ -11,6 +11,8 @@ export interface Article {
   title: string;
   subtitle: string;
   date: string;
+  /** Set when the facts in a published article are revised. */
+  updated?: string;
   readTime: string;
   tags: string[];
   excerpt: string;
@@ -19,11 +21,78 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'building-cooketario',
+    title: 'Building Cooketario, a Family Cookbook for iPhone',
+    subtitle: 'What went into an app that saves recipes from anywhere and never makes up an amount.',
+    date: '2026-12-21',
+    readTime: '3 min read',
+    tags: ['Cooketario', 'iOS', 'SwiftUI'],
+    excerpt:
+      'Cooketario is my recipe app for iPhone. It went from first commit to the App Store in about seven weeks. Here are the decisions that shaped it, from importing messy recipes to running my own backend.',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Recipes live everywhere: on websites, in TikTok captions, on handwritten cards, in someone’s memory. Cooketario is my attempt to put them all in one family cookbook. The name blends “cook” with “recetario”, the Spanish word for a recipe book.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The first commit was in October 2026, and version 1.0 reached the App Store on December 8. These are the decisions that shaped it.',
+      },
+      { type: 'heading', text: 'Never make up an amount' },
+      {
+        type: 'paragraph',
+        text: 'You can add a recipe from a link, a social video, screenshots, a photo of a recipe card or a recording. Most of those sources are messy. A caption might list the ingredients and leave out how much salt.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The tempting fix is to fill the gap with a likely number. In a recipe, a confident wrong number ruins dinner. So the app keeps track of where each part of an import came from:',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Stated**: the source says it, so it’s kept as written',
+          '**Worked out**: the app inferred it, so it’s labeled for you to check',
+          '**Missing**: the source didn’t say, so the field stays empty',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'You see every recipe before it’s saved, and anything you change is yours from then on.',
+      },
+      { type: 'heading', text: 'It has to work in a kitchen' },
+      {
+        type: 'paragraph',
+        text: 'Kitchens are a bad place to wait for a network. Screens read from a copy of your cookbook on the phone, and changes made offline wait in a queue until they can upload. Cook mode shows one step at a time in large type, with timers.',
+      },
+      { type: 'heading', text: 'Running my own backend' },
+      {
+        type: 'paragraph',
+        text: 'Apple’s CloudKit would have been the easy choice for an iPhone app. But everyone in a CloudKit share needs an iCloud account, and families don’t all use Apple devices. I didn’t want to build that limit into a family cookbook. Cooketario runs on Cloudflare Workers instead, which keeps the sharing rules in my hands.',
+      },
+      { type: 'heading', text: 'A cookbook that opens like a book' },
+      {
+        type: 'paragraph',
+        text: 'On an iPhone Duo, a recipe spreads across two pages. Fold the phone partway through cooking and you stay on the same step. To test that without folding by hand every time, I also built DuoBridge, an open source tool that folds and unfolds a simulated Duo from a script and checks the result.',
+      },
+      { type: 'heading', text: 'One purchase, no subscription' },
+      {
+        type: 'paragraph',
+        text: 'A library of up to 100 recipes is free. Premium is a single purchase that removes the limit and lets you share your cookbooks. Joining a cookbook someone shares with you is free, and so is exporting yours. There are no ads and no tracking.',
+      },
+      {
+        type: 'cta',
+        text: 'Get Cooketario on the App Store →',
+        href: 'https://apps.apple.com/app/id6827695004',
+      },
+    ],
+  },
+  {
     slug: 'your-google-reviews-belong-on-your-homepage',
     title: 'Your Google Reviews Are Sitting on Google. They Should Be on Your Homepage.',
     subtitle:
       'The most persuasive thing anyone could say about your business is already written. Put it where people can see it.',
     date: '2026-07-28',
+    updated: '2026-12-21',
     readTime: '4 min read',
     tags: ['StellaFrame', 'Web Development', 'Small Business'],
     excerpt:
@@ -52,11 +121,11 @@ export const articles: Article[] = [
       },
       {
         type: 'code',
-        code: '<div data-stellaframe="wgt_abc123"></div>\n<script async src="https://stellaframe.com/widget.js"></script>',
+        code: '<div data-stellaframe="wgt_abc123"></div>\n<script async src="https://app.stellaframe.com/widget.js"></script>',
       },
       {
         type: 'paragraph',
-        text: 'That’s the install. No API keys, no plugins, no uploads, no Meta app review. The widget is Shadow-DOM isolated, so it can’t inherit or break your existing styles. It’s 12 to 20 KB and lazy-loads, so it won’t drag your page speed down.',
+        text: 'That’s the install. No API keys, no plugins, no uploads, no Meta app review. The widget is Shadow-DOM isolated, so it can’t inherit or break your existing styles. It’s 16 to 27 KB and lazy-loads, so it won’t drag your page speed down.',
       },
       {
         type: 'paragraph',
@@ -65,28 +134,37 @@ export const articles: Article[] = [
       { type: 'heading', text: 'Not just reviews' },
       {
         type: 'paragraph',
-        text: 'Reviews are the obvious one, but the same two-line embed covers seven widget types:',
+        text: 'Reviews are the obvious one, but the same two-line embed covers eleven widget types:',
       },
       {
         type: 'list',
         items: [
           '**Google reviews**: carousel, grid, list, or a compact rating badge for your header',
+          '**Testimonials**: customer quotes from Facebook, Yelp, Tripadvisor, email or anywhere else',
           '**Instagram feed**: pulls your latest posts automatically',
           '**YouTube gallery**: your channel’s uploads with an in-page player',
           '**Audio player**: continuous playback, searchable playlist, per-track buy buttons, and a favorites heart that saves in the listener’s own browser. Four layouts, including a site-wide bar pinned to the window.',
           '**FAQ accordion**: injects schema.org FAQPage structured data, so search engines can read your answers too',
           '**Countdown timer**: for launches, sales, registration deadlines. At zero it shows your message or removes itself.',
+          '**Class schedule**: enter your weekly times and visitors see real dates they can add to their own calendar',
+          '**Event calendar**: one-off and recurring events as a list, image cards or a month view',
           '**WhatsApp chat button**: floats in the corner, opens with your message pre-filled',
+          '**Chat buttons**: one floating button with a menu for WhatsApp, Messenger, Telegram, phone, email and more',
         ],
       },
       {
         type: 'paragraph',
         text: 'Every one of them is live on the homepage. Not screenshots: the actual production widget, rendering real data.',
       },
+      { type: 'heading', text: 'Or ask your AI agent' },
+      {
+        type: 'paragraph',
+        text: 'StellaFrame now has an MCP server, so you can connect Claude, Cursor or another AI agent and ask for the widget in plain words. An agent that can edit your site’s code installs it too. It works on the free plan, and the agent can’t see your password or payment details.',
+      },
       { type: 'heading', text: 'Pricing that doesn’t punish you for growing' },
       {
         type: 'paragraph',
-        text: 'Free gets you one full widget of any type, up to 100 items, every layout, 300 views a month.',
+        text: 'Free gets you one full widget of any type, up to 25 items, every layout, 300 views a month.',
       },
       {
         type: 'paragraph',
