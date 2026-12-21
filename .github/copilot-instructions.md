@@ -9,7 +9,7 @@ This is a modern, blazing-fast developer portfolio built with Vite, React, and C
 - **Build Tool**: Vite 6.3.5
 - **Framework**: React 18.2.0 with TypeScript 5.4.2
 - **UI Library**: Chakra UI 2.8.2
-- **Animations**: Framer Motion 11.0.17
+- **Animations**: CSS transitions through Chakra props (Framer Motion is installed only because Chakra UI requires it)
 - **Routing**: React Router DOM 6.23.0
 - **Styling**: Emotion (CSS-in-JS via Chakra UI)
 - **Icons**: React Icons 4.12.0
@@ -22,6 +22,8 @@ public/
 src/
   components/       # Reusable React components
   data/             # Project and other data (e.g., projects.ts)
+  hooks/            # Custom hooks
+  utils/            # Small shared helpers
   layouts/          # Layout components (navbar, footer, etc.)
   pages/            # Main pages (Home, About, Projects, Contact)
   styles/           # Chakra UI theme and custom styles
@@ -76,7 +78,7 @@ src/
 - Use **brand colors** (brand.50 to brand.900) for primary colors
 - Use **responsive props** for mobile-first design (e.g., `display={{ base: 'none', md: 'flex' }}`)
 - Follow Chakra UI's **accessibility best practices**
-- Use `useColorModeValue` for consistent light/dark mode support
+- The site is light only, so use plain color values, not `useColorModeValue`
 - For mobile navigation, use `useDisclosure` hook with `Collapse` and responsive display props
 
 ### Theme Colors
@@ -168,7 +170,7 @@ src/
 
 - Edit `src/data/projects.ts`
 - Maintain existing data structure
-- Add images to `public/assets/`
+- Add a 960x600 screenshot to `public/assets/projects/`
 
 ### Customizing Theme
 

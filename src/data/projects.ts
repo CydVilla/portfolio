@@ -1,64 +1,81 @@
 export interface Project {
-  id: string;
   title: string;
   description: string;
   image: string;
   tags: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
 }
 
+// The first three are featured on the home page.
 export const projects: Project[] = [
   {
-    id: '1',
+    title: 'Cooketario',
+    description:
+      'A family cookbook for iPhone, live on the App Store. Save recipes from websites, TikTok and Instagram posts, screenshots or recipe cards, share cookbooks with family, and cook step by step with timers. Built in SwiftUI with a Cloudflare Workers backend.',
+    image: '/assets/projects/cooketario.jpg',
+    tags: ['SwiftUI', 'iOS', 'Cloudflare Workers', 'TypeScript'],
+    liveUrl: 'https://cooketario.app',
+  },
+  {
+    title: 'StellaFrame',
+    description:
+      'Website widgets for Google reviews, Instagram feeds, FAQs, event calendars and more, added to any site with two lines of HTML. Each page loads about 16 to 27 KB. Widgets can also be built by asking Claude, through its MCP server.',
+    image: '/assets/projects/stellaframe.jpg',
+    tags: ['TypeScript', 'Preact', 'Express', 'MCP', 'SaaS'],
+    liveUrl: 'https://stellaframe.com',
+  },
+  {
     title: 'Get Morganized',
-    description: 'Professional resume writing services that help you stand out from the crowd. Get noticed by employers and land your dream job with a compelling, ATS-optimized resume.',
-    image: '/assets/get-morganized.png',
-    tags: ['React', 'Custom Domain'],
+    description:
+      'The website for a professional resume writing service, with its Google reviews and Instagram feed embedded through StellaFrame.',
+    image: '/assets/projects/get-morganized.jpg',
+    tags: ['React', 'TypeScript', 'Business Website'],
     githubUrl: 'https://github.com/CydVilla/get-morganized',
     liveUrl: 'https://getmorganizedtoday.com/',
   },
   {
-    id: '2',
-    title: 'Link Snip',
-    description: 'A full-featured URL shortener built with Ruby on Rails. Base62 short codes, click analytics with charts and breakdowns, UTM campaign tracking, custom QR codes, editable destinations, and freemium Pro plans (custom domains, REST API, geography, heatmaps) billed through Stripe.',
-    image: '/assets/linksnip.png',
-    tags: ['Ruby on Rails', 'Stripe', 'Analytics', 'URL Shortener'],
-    githubUrl: 'https://github.com/CydVilla/link-snip',
-    liveUrl: 'https://linksnip-1fe294508f86.herokuapp.com/',
+    title: 'DuoBridge',
+    description:
+      'A macOS command-line tool and MCP server that lets coding agents drive and test iOS apps on simulators and real iPhones, including folding, unfolding and turning the iPhone Duo.',
+    image: '/assets/projects/duobridge.jpg',
+    tags: ['TypeScript', 'MCP', 'iOS', 'Developer Tools'],
+    githubUrl: 'https://github.com/CydVilla/duobridge',
   },
   {
-    id: '3',
-    title: 'TrendCart',
-    description: 'A Bluesky bot and web app that finds trending posts with real product intent, then replies with a tagged Amazon search link under either manual approval or confidence-gated autonomy. Next.js operator dashboard, Node worker pipeline, and an LLM evaluation loop, all built to be conservative and never spammy.',
-    image: '/assets/project.jpg',
-    tags: ['TypeScript', 'Next.js', 'Bluesky API', 'LLM'],
-    githubUrl: 'https://github.com/CydVilla/trend-cart',
+    title: 'Peckish',
+    description:
+      "An AI ordering agent for DoorDash, built on Claude and DoorDash's official CLI. It searches, compares totals with fees included and builds the cart; you approve every order. Runs in the terminal, as a local web app or as an MCP server.",
+    image: '/assets/projects/peckish.jpg',
+    tags: ['TypeScript', 'Claude', 'MCP', 'AI Agent'],
+    githubUrl: 'https://github.com/CydVilla/peckish',
+    liveUrl: 'https://cydvilla.github.io/peckish/',
   },
   {
-    id: '4',
+    title: 'Pour Finder',
+    description:
+      'A community map of cheap beer deals, starting in Massachusetts. Every price shows when it was last verified, and anyone can confirm or retire a deal in one tap without an account.',
+    image: '/assets/projects/pour-finder.jpg',
+    tags: ['TypeScript', 'PostgreSQL', 'Maps'],
+    githubUrl: 'https://github.com/CydVilla/pour-finder',
+    liveUrl: 'https://pour-finder.vercel.app',
+  },
+  {
     title: 'Slop Hero',
-    description: 'A Clone Hero-style, tap-only rhythm game for the Tesla in-car browser, built around a 3D perspective note highway. Upload any song for an auto-generated chart, import Clone Hero songs, build charts in the in-app editor, and publish them to a shared community catalog.',
-    image: '/assets/project.jpg',
-    tags: ['TypeScript', 'Web Audio API', 'Game', 'Tesla'],
+    description:
+      'A Clone Hero-style rhythm game for the Tesla in-car browser. Upload a song for an auto-generated chart, import Clone Hero songs, or build your own in the editor.',
+    image: '/assets/projects/slop-hero.jpg',
+    tags: ['TypeScript', 'Web Audio API', 'Game'],
     githubUrl: 'https://github.com/CydVilla/slop-hero',
     liveUrl: 'https://slop-hero-silk.vercel.app',
   },
   {
-    id: '5',
-    title: 'StellaFrame',
-    description: 'Embeddable website widgets for Google reviews, Instagram feeds, YouTube galleries, FAQ accordions, WhatsApp buttons and countdown timers, all added to any site with two lines of HTML. A Preact + Shadow DOM widget (~20 KB gzipped), Express API, and React dashboard builder, with a free tier and $5/month Pro.',
-    image: '/assets/project.jpg',
-    tags: ['TypeScript', 'Preact', 'Express', 'SaaS'],
-    githubUrl: 'https://github.com/CydVilla/stellaframe',
-    liveUrl: 'https://stellaframe.com',
-  },
-  {
-    id: '6',
-    title: 'Peckish',
-    description: 'An AI ordering agent for DoorDash built on Claude and DoorDash\'s official dd-cli. It searches restaurants, compares real totals with fees included, and builds the cart. You approve every order. One tool layer with three surfaces: terminal chat, a local web app, and an MCP server.',
-    image: '/assets/project.jpg',
-    tags: ['TypeScript', 'Claude', 'MCP', 'AI Agent'],
-    githubUrl: 'https://github.com/CydVilla/peckish',
+    title: 'cso2iso',
+    description:
+      'Converts compressed .cso and .zso disc images to .iso, and .iso back to .cso. A single download for Windows, macOS and Linux, or convert in the browser with nothing uploaded.',
+    image: '/assets/projects/cso2iso.jpg',
+    tags: ['CLI', 'Cross-platform', 'Open Source'],
+    githubUrl: 'https://github.com/CydVilla/cso-to-iso',
+    liveUrl: 'https://cydvilla.github.io/cso-to-iso/',
   },
 ];

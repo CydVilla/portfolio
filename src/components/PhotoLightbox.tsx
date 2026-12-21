@@ -23,8 +23,7 @@ interface PhotoLightboxProps {
 }
 
 const PhotoLightbox = ({ photos, index, onClose, onNavigate }: PhotoLightboxProps) => {
-  const isOpen = index !== null;
-  const photo = isOpen ? photos[index] : null;
+  const photo = index === null ? null : photos[index];
 
   useEffect(() => {
     if (index === null || photos.length === 0) return;
@@ -47,7 +46,7 @@ const PhotoLightbox = ({ photos, index, onClose, onNavigate }: PhotoLightboxProp
     onNavigate((index + offset + photos.length) % photos.length);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="6xl" isCentered>
+    <Modal isOpen onClose={onClose} size="6xl" isCentered>
       <ModalOverlay bg="blackAlpha.800" />
       <ModalContent bg="gray.900" color="white" mx={4}>
         <ModalCloseButton zIndex={2} color="white" />
